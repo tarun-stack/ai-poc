@@ -18,7 +18,13 @@ spec:
     cores: 1
     memory: 512m
     serviceAccount: spark-operator-spark
+    volumeMounts:
+      - name: logs
+        mountPath: /var/log/spark
   executor:
     instances: 1
     cores: 1
     memory: 512m
+  volumes:
+    - name: logs
+      emptyDir: {}
